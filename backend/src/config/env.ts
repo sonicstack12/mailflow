@@ -3,19 +3,22 @@ import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 
-// Always load from .env — never embed secrets in source
+// Local: load backend/.env when present.
+// Render/production: env vars are injected into process.env (no .env file needed).
 const envPath = path.resolve(process.cwd(), ".env");
-if (!fs.existsSync(envPath)) {
-  throw new Error(
-    `Missing ${envPath}. Copy env.example to .env and fill in all required values.`
+if (fs.existsSync(envPath)) {
+  dotenv.config({ path: envPath });
+} else if (process.env.NODE_ENV !== "production") {
+  console.warn(
+    `[env] No .env file at ${envPath}. Using process environment variables. ` +
+      `For local dev, copy env.example to .env.`
   );
 }
-dotenv.config({ path: envPath });
 
 const required = (name: string) =>
   z
-    .string({ required_error: `${name} is required in .env` })
-    .min(1, `${name} is required in .env`);
+    .string({ required_error: `${name} is required (set in .env or Render Environment)` })
+    .min(1, `${name} is required (set in .env or Render Environment)`);
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
@@ -29,11 +32,11 @@ const envSchema = z.object({
 
   SMTP_ENCRYPTION_KEY_BASE64: required("SMTP_ENCRYPTION_KEY_BASE64").min(
     10,
-    "SMTP_ENCRYPTION_KEY_BASE64 is required in .env"
+    "SMTP_ENCRYPTION_KEY_BASE64 is required (set in .env or Render Environment)"
   ),
 
   ADMIN_EMAIL: z
-    .string({ required_error: "ADMIN_EMAIL is required in .env" })
+    .string({ required_error: "ADMIN_EMAIL is required (set in .env or Render Environment)" })
     .email("ADMIN_EMAIL must be a valid email"),
   ADMIN_PASSWORD: required("ADMIN_PASSWORD").min(8, "ADMIN_PASSWORD must be at least 8 characters"),
 

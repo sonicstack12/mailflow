@@ -16,9 +16,9 @@ npm install
 
 ### 2) Configure the backend environment
 
-Backend reads `backend/.env` when present; otherwise it falls back to `backend/env.example`.
+Backend loads `backend/.env` when present. On Render, set the same variables in the service **Environment** tab (no `.env` file needed).
 
-Ensure MongoDB is running and set correct connection string in `backend/env.example` (or create your own `backend/.env`).
+Locally: copy `backend/env.example` to `backend/.env` and fill in values. Ensure MongoDB is running.
 
 ### 3) Run migrations + seed
 
