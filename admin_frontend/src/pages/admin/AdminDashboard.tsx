@@ -148,14 +148,6 @@ const AdminDashboard = () => {
     },
   ];
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-8 h-8 animate-spin text-yellow-500" />
-      </div>
-    );
-  }
-
   return (
     <div className="space-y-8">
       {/* Header - Modern Design */}
@@ -167,8 +159,8 @@ const AdminDashboard = () => {
           </p>
         </div>
         <div className="flex items-center gap-2 text-sm text-green-600 font-medium bg-green-50 px-3 py-1.5 rounded-full">
-          <Activity className="w-4 h-4 animate-pulse" />
-          <span>Live</span>
+          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Activity className="w-4 h-4 animate-pulse" />}
+          <span>{loading ? "Loading…" : "Live"}</span>
         </div>
       </div>
 

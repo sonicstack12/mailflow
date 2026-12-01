@@ -1,6 +1,7 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdmin } from "@/hooks/useAdmin";
+import { getAccessToken } from "@/lib/api";
 import { Loader2 } from "lucide-react";
 
 interface AdminRouteProps {
@@ -10,6 +11,11 @@ interface AdminRouteProps {
 const AdminRoute = ({ children }: AdminRouteProps) => {
   const { user, loading: authLoading } = useAuth();
   const { isAdmin, loading: adminLoading } = useAdmin();
+
+  // No token → go to login immediately (don't wait on backend cold start).
+  if (!getAccessToken() && !authLoading) {
+    return <Navigate to="/login" replace />;
+  }
 
   if (authLoading || adminLoading) {
     return (

@@ -196,7 +196,7 @@ const Index = () => {
         <Navbar />
 
         {/* Hero Section - Modern Premium Design */}
-        <section className="relative pt-28 pb-24 overflow-hidden">
+        <section className="relative pt-36 sm:pt-40 pb-24 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-yellow-50 via-white to-slate-50" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-yellow-200/20 via-transparent to-transparent" />
           
@@ -462,7 +462,7 @@ const Index = () => {
               </div>
             </div>
             <div className="mt-12 pt-8 border-t border-navy-800 text-center text-slate-400">
-              <p> {new Date().getFullYear()} MailFlow. All rights reserved.</p>
+              <p>© 2026 MailFlow. All rights reserved. Beta testing platform.</p>
             </div>
           </div>
         </footer>

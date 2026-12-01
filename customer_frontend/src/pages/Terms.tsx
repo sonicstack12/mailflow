@@ -1,173 +1,186 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Mail } from "lucide-react";
 import SEOHead from "@/components/seo/SEOHead";
-import { apiFetch } from "@/lib/api";
 
 const Terms = () => {
-  const [statusData, setStatusData] = useState<{ max_emails_per_day_free?: string }>({});
-
-  useEffect(() => {
-    apiFetch<{ max_emails_per_day_free: string }>("/api/public/status")
-      .then((data) => setStatusData(data))
-      .catch(console.error);
-  }, []);
   return (
     <>
-      <SEOHead 
+      <SEOHead
         title="Terms of Service | MailFlow"
-        description="Read MailFlow's terms of service. Understand your rights and responsibilities when using our email automation platform."
+        description="MailFlow beta terms of service. Strict disclaimers, user responsibilities, and early bird feedback guidelines for 2026."
       />
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <Mail className="w-4 h-4 text-primary-foreground" />
-            </div>
-            <span className="text-lg font-bold text-foreground">MailFlow</span>
-          </Link>
-          <Button variant="ghost" asChild>
-            <Link to="/">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Home
+      <div className="min-h-screen bg-background">
+        <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">
+          <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+            <Link to="/" className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                <Mail className="w-4 h-4 text-primary-foreground" />
+              </div>
+              <span className="text-lg font-bold text-foreground">MailFlow</span>
             </Link>
-          </Button>
-        </div>
-      </header>
+            <Button variant="ghost" asChild>
+              <Link to="/">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Home
+              </Link>
+            </Button>
+          </div>
+        </header>
 
-      {/* Content */}
-      <main className="container mx-auto px-4 py-12 max-w-4xl">
-        <h1 className="text-4xl font-bold text-foreground mb-8">Terms of Service</h1>
-        <p className="text-muted-foreground mb-8">Last updated: January 2024</p>
+        <main className="container mx-auto px-4 py-12 max-w-4xl">
+          <div className="mb-6 rounded-2xl border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-navy-900">
+            <strong>Beta notice (2026):</strong> MailFlow is currently in beta testing for collecting
+            platform insights and user feedback. It is not a production guarantee of uptime, delivery,
+            or results.
+          </div>
 
-        <div className="prose prose-lg max-w-none space-y-8">
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">1. Acceptance of Terms</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              By accessing and using MailFlow ("the Service"), you agree to be bound by these Terms of Service. 
-              If you do not agree to these terms, please do not use our service. These terms apply to all users, 
-              including visitors, registered users, and others who access the Service.
-            </p>
-          </section>
+          <h1 className="text-4xl font-bold text-foreground mb-4">Terms of Service</h1>
+          <p className="text-muted-foreground mb-8">Last updated: December 2026</p>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">2. Description of Service</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              MailFlow is an email automation platform that allows users to send personalized bulk emails 
-              using their own SMTP servers. The Service includes email template creation, scheduling, 
-              Excel data import, and delivery tracking features.
-            </p>
-          </section>
+          <div className="prose prose-lg max-w-none space-y-8">
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">1. Acceptance of Terms</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                By accessing or using MailFlow (“the Service”, “we”, “us”), you agree to these Terms of
+                Service and our Privacy Policy. If you do not agree, do not use the Service. Continued use
+                during beta means you accept all risks described below.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">3. User Responsibilities</h2>
-            <ul className="list-disc list-inside text-muted-foreground space-y-2">
-              <li>You must provide accurate and complete registration information</li>
-              <li>You are responsible for maintaining the security of your account credentials</li>
-              <li>You must comply with all applicable laws regarding email communications</li>
-              <li>You agree not to use the Service for spamming or sending unsolicited emails</li>
-              <li>You must have proper consent from recipients before sending marketing emails</li>
-              <li>You are responsible for your own SMTP server configuration and deliverability</li>
-            </ul>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">2. Beta Testing & Purpose</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                MailFlow is offered in <strong>beta testing during 2026</strong> primarily to{" "}
+                <strong>collect insights about this platform</strong>, improve features, and gather user
+                feedback. The Service may change, break, pause, or be discontinued at any time without
+                notice or liability.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                If you like the product, please join the <strong>Early Bird offer</strong> on the pricing
+                page and submit honest feedback (including ratings and comments). Early Bird participation
+                does not create any entitlement to permanent service, pricing, or premium access beyond
+                what we explicitly approve.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">4. Free Tier Limitations</h2>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              The free tier of MailFlow is available for 1 month and includes the following limitations:
-            </p>
-            <ul className="list-disc list-inside text-muted-foreground space-y-2">
-              <li>Free for 1 month only</li>
-              <li>Maximum of {statusData.max_emails_per_day_free || "..."} emails per day</li>
-              <li>Email logs and reports are stored for 24 hours only</li>
-              <li>Access to standard templates only (premium templates are locked)</li>
-            </ul>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">3. No Warranty — Strict Disclaimer</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                THE SERVICE IS PROVIDED <strong>“AS IS”</strong> AND <strong>“AS AVAILABLE”</strong> WITHOUT
+                ANY WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING MERCHANTABILITY,
+                FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, RELIABILITY, OR
+                UNINTERRUPTED AVAILABILITY.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                We do <strong>not</strong> guarantee email deliverability, inbox placement, SMTP success,
+                AI output quality, uptime, data integrity, or business outcomes of any kind.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">5. Premium Subscription</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              Premium plans are available at ₹499 for 2 months or ₹2,100/year. Premium users enjoy unlimited emails, 
-              logs stored for 7 days, access to all templates (standard + premium), priority email delivery, 
-              and priority support. Subscription fees are non-refundable except as required by law.
-            </p>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">4. Limitation of Liability — Full Protection</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                TO THE MAXIMUM EXTENT PERMITTED BY LAW, MAILFLOW, ITS OWNERS, OPERATORS, AFFILIATES,
+                CONTRIBUTORS, AND SERVICE PROVIDERS SHALL <strong>NOT BE RESPONSIBLE OR LIABLE</strong> for
+                any claim, loss, damage, cost, or expense arising from or related to your use of the Service,
+                including but not limited to:
+              </p>
+              <ul className="list-disc list-inside text-muted-foreground space-y-2">
+                <li>Failed, delayed, bounced, blocked, or spam-filtered emails</li>
+                <li>Account suspension or penalties by Gmail, Outlook, ISP, or any SMTP provider</li>
+                <li>Loss of data, templates, logs, campaigns, or credentials</li>
+                <li>Business interruption, lost profits, lost leads, reputational harm</li>
+                <li>Incorrect AI-generated content, wrong personalization, or misuse by you or third parties</li>
+                <li>Security incidents outside our reasonable control, third-party outages, or beta defects</li>
+                <li>Any decision you make based on insights, analytics, or feedback collected via the platform</li>
+              </ul>
+              <p className="text-muted-foreground leading-relaxed mt-4">
+                You use MailFlow entirely at your own risk. If liability cannot be fully excluded in your
+                jurisdiction, our total liability for all claims shall not exceed the amount you paid us in
+                the 30 days before the claim (or ₹0 if you used the free/beta tier).
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">6. Anti-Spam Policy</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              MailFlow has zero tolerance for spam. Users must comply with CAN-SPAM, GDPR, and other 
-              applicable anti-spam laws. Violation of this policy will result in immediate account 
-              termination without refund. We recommend using proper rate limiting (2-3 seconds between emails) 
-              to ensure deliverability and avoid spam filters.
-            </p>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">5. Your Responsibilities</h2>
+              <ul className="list-disc list-inside text-muted-foreground space-y-2">
+                <li>You are solely responsible for your account, SMTP credentials, content, and recipient lists</li>
+                <li>You must comply with all applicable laws (including anti-spam, privacy, and marketing laws)</li>
+                <li>You must have lawful consent or a valid legal basis to email recipients</li>
+                <li>You must not use MailFlow for phishing, fraud, harassment, malware, or illegal activity</li>
+                <li>You must keep backups of important templates and data; beta environments may wipe data</li>
+                <li>You acknowledge that we may collect usage insights and feedback to improve the platform</li>
+              </ul>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">7. SMTP Credentials</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              You are solely responsible for your SMTP server credentials. While we encrypt your credentials 
-              using AES-256 encryption, you agree that MailFlow is not liable for any issues arising from 
-              your SMTP configuration, including delivery failures, bounces, or account suspensions by 
-              your email provider.
-            </p>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">6. Indemnification</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                You agree to defend, indemnify, and hold harmless MailFlow and its operators from any claims,
+                damages, losses, liabilities, and expenses (including legal fees) arising from your content,
+                campaigns, SMTP use, recipient complaints, legal violations, or misuse of the Service.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">8. Intellectual Property</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              The Service, including its original content, features, and functionality, is owned by MailFlow 
-              and is protected by international copyright, trademark, and other intellectual property laws. 
-              Your email templates and data remain your property.
-            </p>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">7. Plans, Early Bird & Feedback</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Free/beta limits, Early Bird pricing, and premium features may change without notice during
+                testing. Early Bird requests are reviewed manually and may be approved or rejected at our
+                sole discretion. Feedback, ratings, and comments you submit may be used to improve MailFlow
+                and evaluate demand.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Payments, if any, are generally non-refundable except where required by law. Beta access does
+                not create a binding SLA.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">9. Limitation of Liability</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              MailFlow shall not be liable for any indirect, incidental, special, consequential, or punitive 
-              damages resulting from your use of the Service. This includes but is not limited to email 
-              delivery failures, data loss, or business interruption.
-            </p>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">8. SMTP & Third-Party Services</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                You send email through your own SMTP providers. MailFlow is only a tool/interface. We are not
+                responsible for third-party APIs, AI providers, hosting providers, DNS, or email provider
+                policies. Any third-party terms remain solely between you and that provider.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">10. Termination</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              We reserve the right to terminate or suspend your account at any time for violations of these 
-              terms. You may also delete your account at any time through the settings page. Upon termination, 
-              your data will be deleted within 30 days.
-            </p>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">9. Termination</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                We may suspend or terminate access at any time for any reason, including abuse, legal risk, or
+                end of beta. You may stop using the Service at any time. Upon termination, data may be deleted
+                without recovery obligation.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">11. Changes to Terms</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              We reserve the right to modify these terms at any time. We will notify users of significant 
-              changes via email. Continued use of the Service after changes constitutes acceptance of the 
-              new terms.
-            </p>
-          </section>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">10. Governing Language</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                These terms are intended to maximally protect MailFlow during beta. If any clause is held
+                unenforceable, the remaining clauses continue in full force.
+              </p>
+            </section>
 
-          <section>
-            <h2 className="text-2xl font-semibold text-foreground mb-4">12. Contact Us</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              If you have questions about these Terms of Service, please contact us at support@mailflow.com
-            </p>
-          </section>
-        </div>
-      </main>
+            <section>
+              <h2 className="text-2xl font-semibold text-foreground mb-4">11. Contact</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Questions about these Terms:{" "}
+                <a className="text-foreground underline" href="mailto:sonicstack12@gmail.com">
+                  sonicstack12@gmail.com
+                </a>
+              </p>
+            </section>
+          </div>
+        </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border py-8 mt-12">
-        <div className="container mx-auto px-4 text-center text-muted-foreground text-sm">
-          © 2024 MailFlow. All rights reserved.
-        </div>
-      </footer>
-    </div>
+        <footer className="border-t border-border py-8 mt-12">
+          <div className="container mx-auto px-4 text-center text-muted-foreground text-sm">
+            © 2026 MailFlow. All rights reserved. Beta testing platform.
+          </div>
+        </footer>
+      </div>
     </>
   );
 };
