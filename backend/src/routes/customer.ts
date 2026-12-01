@@ -3,6 +3,7 @@ import { CustomerController } from "../controllers/customer.controller.js";
 import { AiJobsController } from "../controllers/aiJobs.controller.js";
 import { HackathonsController } from "../controllers/hackathons.controller.js";
 import { GrowthController } from "../controllers/growth.controller.js";
+import { FeatureGateController } from "../controllers/featureGate.controller.js";
 import { requireAuth } from "../middleware/auth.js";
 
 export const customerRouter = Router();
@@ -14,6 +15,8 @@ customerRouter.patch("/settings", CustomerController.updateSettings);
 customerRouter.delete("/account", CustomerController.deleteAccount);
 customerRouter.post("/activity", CustomerController.logActivity);
 customerRouter.post("/feedback", CustomerController.submitFeedback);
+customerRouter.get("/feature-gates", FeatureGateController.customerList);
+customerRouter.post("/feature-access-requests", FeatureGateController.customerRequestAccess);
 customerRouter.get("/logs", CustomerController.getLogs);
 
 customerRouter.get("/smtp", CustomerController.getSmtpConfigs);

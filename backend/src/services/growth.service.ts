@@ -9,6 +9,7 @@ import {
   isFeatureEnabled,
   isUserPremium,
 } from "../utils/featureLimits.js";
+import { FeatureGateService } from "./featureGate.service.js";
 import { scoreDeliverability } from "../utils/deliverabilityScore.js";
 import { analyzeLeads, cleanLeads, type LeadRow } from "../utils/leadCleaner.js";
 
@@ -29,6 +30,7 @@ export class GrowthService {
       variants?: number;
     }
   ) {
+    await FeatureGateService.assertCanUse(userId, "cold_email");
     if (!(await isFeatureEnabled("enable_ai_writer"))) {
       throw new Error("AI Cold Email Writer is disabled by the administrator.");
     }
@@ -79,6 +81,7 @@ export class GrowthService {
       tone?: string;
     }
   ) {
+    await FeatureGateService.assertCanUse(userId, "ai_jobs");
     if (!(await isFeatureEnabled("enable_apply_with_email"))) {
       throw new Error("Apply with Email is disabled by the administrator.");
     }
@@ -118,6 +121,7 @@ export class GrowthService {
     userId: string,
     body: { subject: string; body: string; recipientCount?: number; autoFix?: boolean }
   ) {
+    await FeatureGateService.assertCanUse(userId, "deliverability_score");
     if (!(await isFeatureEnabled("enable_deliverability_score"))) {
       throw new Error("Deliverability Score is disabled by the administrator.");
     }
@@ -141,6 +145,7 @@ export class GrowthService {
     userId: string,
     body: { rows: LeadRow[]; templateVars?: string[] }
   ) {
+    await FeatureGateService.assertCanUse(userId, "lead_cleaner");
     if (!(await isFeatureEnabled("enable_lead_cleaner"))) {
       throw new Error("Lead List Cleaner is disabled by the administrator.");
     }
@@ -154,6 +159,7 @@ export class GrowthService {
   }
 
   static async cleanLeadList(userId: string, body: { rows: LeadRow[] }) {
+    await FeatureGateService.assertCanUse(userId, "lead_cleaner");
     if (!(await isFeatureEnabled("enable_lead_cleaner"))) {
       throw new Error("Lead List Cleaner is disabled by the administrator.");
     }
@@ -165,6 +171,7 @@ export class GrowthService {
   }
 
   static async setCampaignShare(userId: string, scheduledId: string, enabled: boolean) {
+    await FeatureGateService.assertCanUse(userId, "shareable_reports");
     if (!(await isFeatureEnabled("enable_shareable_reports"))) {
       throw new Error("Shareable Reports are disabled by the administrator.");
     }

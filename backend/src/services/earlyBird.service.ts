@@ -41,6 +41,22 @@ export class EarlyBirdService {
       email: normalizedEmail,
       status: "pending",
     });
+    const notify = async (requestId: string, rating: number | null | undefined, comments: string | null | undefined) => {
+      try {
+        const { sendEarlyBirdAlertEmail } = await import("./systemMail.service.js");
+        await sendEarlyBirdAlertEmail({
+          fullName: fullName.trim(),
+          email: normalizedEmail,
+          rating: typeof rating === "number" ? rating : null,
+          comments: comments || null,
+          source,
+          requestId,
+        });
+      } catch (err) {
+        console.error("[early-bird] alert email failed:", err);
+      }
+    };
+
     if (existingPending) {
       existingPending.full_name = fullName.trim();
       existingPending.user_id = feedback?.userId || existingPending.user_id || null;
@@ -48,6 +64,7 @@ export class EarlyBirdService {
       existingPending.comments = feedback?.comments?.trim() || existingPending.comments || null;
       existingPending.source = source;
       await existingPending.save();
+      await notify(String(existingPending._id), existingPending.rating, existingPending.comments);
       return {
         id: existingPending._id,
         message: "Your existing request was updated with the latest feedback.",
@@ -67,6 +84,7 @@ export class EarlyBirdService {
         existingApproved.comments = feedback?.comments?.trim() || existingApproved.comments || null;
         existingApproved.source = source;
         await existingApproved.save();
+        await notify(String(existingApproved._id), existingApproved.rating, existingApproved.comments);
         return {
           id: existingApproved._id,
           message: "Thanks for the feedback!",
@@ -76,16 +94,20 @@ export class EarlyBirdService {
     }
 
     const id = uuidv4();
+    const rating = typeof feedback?.rating === "number" ? feedback.rating : null;
+    const comments = feedback?.comments?.trim() || null;
     await EarlyBirdRequest.create({
       _id: id,
       user_id: feedback?.userId || null,
       full_name: fullName.trim(),
       email: normalizedEmail,
-      rating: typeof feedback?.rating === "number" ? feedback.rating : null,
-      comments: feedback?.comments?.trim() || null,
+      rating,
+      comments,
       source,
       status: "pending",
     });
+
+    await notify(id, rating, comments);
 
     return {
       id,

@@ -13,6 +13,7 @@ import {
   X,
   ChevronRight,
   Sparkles,
+  Shield,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -24,6 +25,7 @@ const menuItems = [
   { icon: Users, label: "Users", path: "/admin/users" },
   { icon: CreditCard, label: "Subscriptions", path: "/admin/subscriptions" },
   { icon: Sparkles, label: "Early Bird", path: "/admin/early-bird" },
+  { icon: Shield, label: "Feature Access", path: "/admin/feature-access" },
   { icon: BarChart3, label: "Analytics", path: "/admin/analytics" },
   { icon: Settings, label: "Settings", path: "/admin/settings" },
 ];

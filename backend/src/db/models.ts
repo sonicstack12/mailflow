@@ -377,6 +377,66 @@ featureUsageSchema.index({ user_id: 1, usage_date: 1 }, { unique: true });
 
 export const FeatureUsage = mongoose.model("FeatureUsage", featureUsageSchema);
 
+// Admin-controlled product feature gates (show / lock / per-user unlock)
+const featureGateSchema = new Schema(
+  {
+    _id: { type: String, required: true },
+    key: { type: String, required: true, unique: true, index: true },
+    name: { type: String, required: true },
+    description: { type: String, default: "" },
+    path: { type: String, default: "" },
+    /** hidden = not shown; open = usable; locked = shown but needs premium/details/whitelist */
+    mode: {
+      type: String,
+      enum: ["hidden", "open", "locked"],
+      default: "open",
+      required: true,
+      index: true,
+    },
+    lock_message: {
+      type: String,
+      default: "This feature requires Premium or an approved access request.",
+    },
+    unlock_via_premium: { type: Boolean, default: true },
+    unlock_via_details: { type: Boolean, default: true },
+    allowed_user_ids: { type: [String], default: [] },
+    order: { type: Number, default: 0 },
+  },
+  {
+    timestamps: { createdAt: "created_at", updatedAt: "updated_at" },
+    collection: "feature_gates",
+  }
+);
+
+const featureAccessRequestSchema = new Schema(
+  {
+    _id: { type: String, required: true },
+    feature_key: { type: String, required: true, index: true },
+    user_id: { type: String, required: true, ref: "User", index: true },
+    full_name: { type: String, required: true },
+    email: { type: String, required: true, index: true },
+    comments: { type: String, default: "" },
+    status: {
+      type: String,
+      enum: ["pending", "approved", "rejected"],
+      default: "pending",
+      required: true,
+      index: true,
+    },
+    admin_note: { type: String, default: null },
+    reviewed_at: { type: Date, default: null },
+  },
+  {
+    timestamps: { createdAt: "created_at", updatedAt: "updated_at" },
+    collection: "feature_access_requests",
+  }
+);
+
+featureAccessRequestSchema.index({ feature_key: 1, user_id: 1, status: 1 });
+
+export const FeatureGate = mongoose.model("FeatureGate", featureGateSchema);
+export const FeatureAccessRequest = mongoose.model("FeatureAccessRequest", featureAccessRequestSchema);
+
 // Dynamic Content Models
 export const Feature = mongoose.model("Feature", featureSchema);
 export const Step = mongoose.model("Step", stepSchema);

@@ -5,4 +5,4 @@ Allow: /#features
 Allow: /#pricing
 Disallow: /dashboard/
 
-Sitemap: https://mailflow-domain-placeholder.com/sitemap.xml
+Sitemap: https://mailflow.website/sitemap.xml

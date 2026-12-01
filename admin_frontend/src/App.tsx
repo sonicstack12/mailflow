@@ -14,6 +14,7 @@ import AdminSubscriptions from "./pages/admin/AdminSubscriptions";
 import AdminEarlyBird from "./pages/admin/AdminEarlyBird";
 import AdminAnalytics from "./pages/admin/AdminAnalytics";
 import AdminSettings from "./pages/admin/AdminSettings";
+import AdminFeatureGates from "./pages/admin/AdminFeatureGates";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ const App = () => (
               <Route path="users" element={<AdminUsers />} />
               <Route path="subscriptions" element={<AdminSubscriptions />} />
               <Route path="early-bird" element={<AdminEarlyBird />} />
+              <Route path="feature-access" element={<AdminFeatureGates />} />
               <Route path="analytics" element={<AdminAnalytics />} />
               <Route path="settings" element={<AdminSettings />} />
               <Route path="*" element={<NotFound />} />

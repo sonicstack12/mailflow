@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mailflow-domain-placeholder.com/</loc>
-    <lastmod>2026-03-03T00:00:00+00:00</lastmod>
+    <loc>https://mailflow.website/</loc>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mailflow-domain-placeholder.com/privacy</loc>
+    <loc>https://mailflow.website/privacy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mailflow-domain-placeholder.com/terms</loc>
+    <loc>https://mailflow.website/terms</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://mailflow-domain-placeholder.com/signup</loc>
+    <loc>https://mailflow.website/signup</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mailflow-domain-placeholder.com/login</loc>
+    <loc>https://mailflow.website/login</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

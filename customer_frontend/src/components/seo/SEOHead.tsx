@@ -40,6 +40,7 @@ const SEOHead = ({
     // Basic meta tags
     updateMetaTag('description', description);
     updateMetaTag('keywords', keywords);
+    updateMetaTag('google-site-verification', 'S72Ua_jWaOHvmFdtLkZpzcVIanC-SJm5Qf_lBKvLLgU');
     
     // Open Graph tags
     updateMetaTag('og:title', title, true);

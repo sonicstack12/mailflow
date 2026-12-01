@@ -26,11 +26,13 @@ import LeadCleaner from "./pages/dashboard/LeadCleaner";
 import PublicCampaignReport from "./pages/PublicCampaignReport";
 
 import { MaintenanceGuard } from "@/components/layout/MaintenanceGuard";
+import GoogleAnalytics from "@/components/seo/GoogleAnalytics";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <GoogleAnalytics />
     <MaintenanceGuard>
       <AuthProvider>
         <TooltipProvider>

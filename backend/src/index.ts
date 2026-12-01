@@ -62,6 +62,8 @@ async function main() {
     await seedDirectoryDataIfEmpty();
     const { syncPricingCopy } = await import("./controllers/public.controller.js");
     await syncPricingCopy();
+    const { FeatureGateService } = await import("./services/featureGate.service.js");
+    await FeatureGateService.ensureDefaults();
   } catch (err) {
     console.error("[db] directory/content seed failed:", err);
   }
