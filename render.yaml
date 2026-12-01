@@ -1,5 +1,8 @@
-# Optional Blueprint — or add the same Rewrite manually in each Static Site:
-# Redirects/Rewrites → Source: /*  Destination: /index.html  Action: Rewrite
+# Blueprint for MailFlow services.
+# SPA deep links: build copies index.html to each route (*.html + */index.html).
+# Also keep this catch-all rewrite so unknown paths (e.g. /report/:token) still work.
+# If services were created manually, add the same rule in Dashboard → Redirects/Rewrites:
+#   Source: /*   Destination: /index.html   Action: Rewrite
 services:
   - type: web
     name: mailflow-backend
