@@ -1,5 +1,23 @@
-import { useState, useEffect } from "react";
-import { apiFetch } from "@/lib/api";
+import {
+  Server,
+  FileText,
+  Upload,
+  Clock,
+  BarChart3,
+  Shield,
+  Globe,
+  Lock,
+  Rocket,
+  Target,
+  RefreshCw,
+  CheckCircle,
+  Users,
+  Mail,
+  Gift,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
+import { LANDING_CONTENT } from "@/data/landingContent";
 
 export interface Feature {
   id: string;
@@ -56,51 +74,14 @@ export interface ContentData {
   pricingPlans: PricingPlan[];
 }
 
+/** Homepage marketing content is static and bundled — no network round-trip. */
 export function useContent() {
-  const [content, setContent] = useState<ContentData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function fetchContent() {
-      try {
-        setLoading(true);
-        const data = await apiFetch<ContentData>("/api/content/all");
-        setContent(data);
-        setError(null);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load content");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchContent();
-  }, []);
-
-  return { content, loading, error };
+  return {
+    content: LANDING_CONTENT,
+    loading: false,
+    error: null as string | null,
+  };
 }
-
-// Icon mapping for dynamic icon rendering
-import {
-  Server,
-  FileText,
-  Upload,
-  Clock,
-  BarChart3,
-  Shield,
-  Globe,
-  Lock,
-  Rocket,
-  Target,
-  RefreshCw,
-  CheckCircle,
-  Users,
-  Mail,
-  Gift,
-  Sparkles,
-} from "lucide-react";
-import { LucideIcon } from "lucide-react";
 
 export const iconMap: Record<string, LucideIcon> = {
   Server,

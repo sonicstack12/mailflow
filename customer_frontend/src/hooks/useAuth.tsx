@@ -1,5 +1,5 @@
 import { useState, useEffect, createContext, useContext, ReactNode } from "react";
-import { apiFetch, setAccessToken } from "@/lib/api";
+import { apiFetch, getAccessToken, setAccessToken } from "@/lib/api";
 
 export interface Profile {
   user_id: string;
@@ -56,6 +56,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   useEffect(() => {
+    // Skip network on public/landing visits when logged out — avoids waiting on cold API.
+    if (!getAccessToken()) {
+      setLoading(false);
+      return;
+    }
     refreshProfile().finally(() => setLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

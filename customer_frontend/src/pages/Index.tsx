@@ -3,7 +3,6 @@ import { useEffect, useState, memo } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Skeleton } from "@/components/ui/skeleton";
 import Navbar from "@/components/layout/Navbar";
 import SEOHead from "@/components/seo/SEOHead";
 import StructuredData from "@/components/seo/StructuredData";
@@ -14,34 +13,22 @@ import {
   ArrowRight,
   Check,
 } from "lucide-react";
-import { useContent, getIcon, PricingPlan } from "@/hooks/useContent";
-import { apiFetch } from "@/lib/api";
-
-type EarlyBirdInfo = {
-  limit: number;
-  approved: number;
-  pending: number;
-  remaining: number;
-  monthly_price: number;
-  open: boolean;
-};
+import { getIcon, type PricingPlan } from "@/hooks/useContent";
+import { LANDING_CONTENT, LANDING_EARLY_BIRD, LANDING_FREE_DAILY_LIMIT } from "@/data/landingContent";
 
 const PricingSection = memo(function PricingSection({
   plans,
-  earlyBird,
-  freeDailyLimit,
 }: {
   plans: PricingPlan[];
-  earlyBird?: EarlyBirdInfo;
-  freeDailyLimit?: string;
 }) {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("monthly");
   const [modalOpen, setModalOpen] = useState(false);
   const navigate = useNavigate();
 
-  const earlyPrice = earlyBird?.monthly_price ?? 99;
-  const remaining = earlyBird?.remaining ?? 150;
-  const offerOpen = earlyBird?.open !== false;
+  const earlyPrice = LANDING_EARLY_BIRD.monthly_price;
+  const remaining = LANDING_EARLY_BIRD.remaining;
+  const offerOpen = LANDING_EARLY_BIRD.open;
+  const freeDailyLimit = LANDING_FREE_DAILY_LIMIT;
 
   const handlePlanCta = (plan: PricingPlan) => {
     const isFree = plan.monthlyPrice === 0 || plan.name.toLowerCase() === "free";
@@ -55,7 +42,7 @@ const PricingSection = memo(function PricingSection({
   const displayFeatures = (plan: PricingPlan) => {
     if (plan.monthlyPrice === 0 || plan.name.toLowerCase() === "free") {
       return plan.features.map((f) =>
-        /250/.test(f) ? f.replace("250", freeDailyLimit || "50") : f
+        /250/.test(f) ? f.replace("250", freeDailyLimit) : f
       );
     }
     return plan.features;
@@ -105,7 +92,7 @@ const PricingSection = memo(function PricingSection({
                         {billingCycle === "monthly" ? "mo" : "yr"} regular
                       </p>
                       <p className="text-xs text-yellow-700 font-semibold mt-1">
-                        Early bird · {remaining} of {earlyBird?.limit ?? 150} spots left
+                        Early bird · {remaining} of {LANDING_EARLY_BIRD.limit} spots left
                       </p>
                     </>
                   ) : (
@@ -113,7 +100,7 @@ const PricingSection = memo(function PricingSection({
                       <span className="text-3xl font-bold text-foreground">Free</span>
                       <span className="text-muted-foreground text-sm"> for 1 month</span>
                       <p className="text-xs text-muted-foreground mt-1">
-                        {freeDailyLimit || "50"} emails/day during trial
+                        {freeDailyLimit} emails/day during trial
                       </p>
                     </>
                   )}
@@ -161,17 +148,7 @@ const PricingSection = memo(function PricingSection({
 
 const Index = () => {
   const location = useLocation();
-  const { content, loading, error } = useContent();
-  const [statusData, setStatusData] = useState<{
-    max_emails_per_day_free?: string;
-    early_bird?: EarlyBirdInfo;
-  }>({});
-
-  useEffect(() => {
-    apiFetch<{ max_emails_per_day_free: string; early_bird?: EarlyBirdInfo }>("/api/public/status")
-      .then((data) => setStatusData(data))
-      .catch(console.error);
-  }, []);
+  const content = LANDING_CONTENT;
 
   useEffect(() => {
     if (location.hash) {
@@ -190,19 +167,6 @@ const Index = () => {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
-
-  // Loading skeleton component
-  const SectionSkeleton = ({ count = 3 }: { count?: number }) => (
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="space-y-4">
-          <Skeleton className="h-14 w-14 rounded-2xl" />
-          <Skeleton className="h-6 w-3/4" />
-          <Skeleton className="h-20 w-full" />
-        </div>
-      ))}
-    </div>
-  );
 
   return (
     <>
@@ -285,7 +249,7 @@ const Index = () => {
                   <div className="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
                     <Check className="w-5 h-5 text-yellow-600" />
                   </div>
-                  <span className="font-medium">{statusData.max_emails_per_day_free || "..."} emails/day free</span>
+                  <span className="font-medium">{LANDING_FREE_DAILY_LIMIT} emails/day free</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
@@ -315,32 +279,26 @@ const Index = () => {
               </p>
             </div>
 
-            {loading ? (
-              <SectionSkeleton count={6} />
-            ) : error ? (
-              <div className="text-center text-red-600">{error}</div>
-            ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {content?.features.map((feature) => {
-                  const IconComponent = getIcon(feature.icon);
-                  return (
-                    <Card key={feature.id} className="group border-0 shadow-card rounded-2xl overflow-hidden bg-white hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
-                      <CardContent className="p-8">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
-                          <IconComponent className="w-7 h-7 text-yellow-600" />
-                        </div>
-                        <h3 className="text-xl font-bold text-navy-900 mb-3">
-                          {feature.title}
-                        </h3>
-                        <p className="text-slate-600 leading-relaxed">
-                          {feature.description}
-                        </p>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-            )}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {content.features.map((feature) => {
+                const IconComponent = getIcon(feature.icon);
+                return (
+                  <Card key={feature.id} className="group border-0 shadow-card rounded-2xl overflow-hidden bg-white hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
+                    <CardContent className="p-8">
+                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <IconComponent className="w-7 h-7 text-yellow-600" />
+                      </div>
+                      <h3 className="text-xl font-bold text-navy-900 mb-3">
+                        {feature.title}
+                      </h3>
+                      <p className="text-slate-600 leading-relaxed">
+                        {feature.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -359,28 +317,22 @@ const Index = () => {
               </p>
             </div>
 
-            {loading ? (
-              <SectionSkeleton count={6} />
-            ) : error ? (
-              <div className="text-center text-red-600">{error}</div>
-            ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {content?.benefits.map((benefit) => {
-                  const IconComponent = getIcon(benefit.icon);
-                  return (
-                    <div key={benefit.id} className="group flex gap-5 p-6 rounded-2xl bg-slate-50 hover:bg-yellow-50/50 transition-colors duration-300">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
-                        <IconComponent className="w-6 h-6 text-yellow-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-navy-900 mb-2 text-lg">{benefit.title}</h3>
-                        <p className="text-slate-600 leading-relaxed">{benefit.description}</p>
-                      </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {content.benefits.map((benefit) => {
+                const IconComponent = getIcon(benefit.icon);
+                return (
+                  <div key={benefit.id} className="group flex gap-5 p-6 rounded-2xl bg-slate-50 hover:bg-yellow-50/50 transition-colors duration-300">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300">
+                      <IconComponent className="w-6 h-6 text-yellow-600" />
                     </div>
-                  );
-                })}
-              </div>
-            )}
+                    <div>
+                      <h3 className="font-bold text-navy-900 mb-2 text-lg">{benefit.title}</h3>
+                      <p className="text-slate-600 leading-relaxed">{benefit.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -399,39 +351,29 @@ const Index = () => {
               </p>
             </div>
 
-            {loading ? (
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} className="h-64 rounded-2xl" />
-                ))}
-              </div>
-            ) : error ? (
-              <div className="text-center text-red-600">{error}</div>
-            ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {content?.steps.map((step) => {
-                  const IconComponent = getIcon(step.icon);
-                  return (
-                    <Card key={step.id} className="group relative overflow-hidden border-0 shadow-card rounded-2xl bg-white hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
-                      <CardContent className="p-8 text-center relative">
-                        <div className="absolute top-4 right-4 text-6xl font-bold text-yellow-100/80">
-                          {step.number}
-                        </div>
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center mx-auto mb-5 relative z-10 group-hover:scale-110 transition-transform duration-300">
-                          <IconComponent className="w-8 h-8 text-yellow-600" />
-                        </div>
-                        <h3 className="text-xl font-bold text-navy-900 mb-3 relative z-10">
-                          {step.title}
-                        </h3>
-                        <p className="text-slate-600 relative z-10 leading-relaxed">
-                          {step.description}
-                        </p>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-            )}
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {content.steps.map((step) => {
+                const IconComponent = getIcon(step.icon);
+                return (
+                  <Card key={step.id} className="group relative overflow-hidden border-0 shadow-card rounded-2xl bg-white hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
+                    <CardContent className="p-8 text-center relative">
+                      <div className="absolute top-4 right-4 text-6xl font-bold text-yellow-100/80">
+                        {step.number}
+                      </div>
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center mx-auto mb-5 relative z-10 group-hover:scale-110 transition-transform duration-300">
+                        <IconComponent className="w-8 h-8 text-yellow-600" />
+                      </div>
+                      <h3 className="text-xl font-bold text-navy-900 mb-3 relative z-10">
+                        {step.title}
+                      </h3>
+                      <p className="text-slate-600 relative z-10 leading-relaxed">
+                        {step.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -450,32 +392,22 @@ const Index = () => {
               </p>
             </div>
 
-            {loading ? (
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <Skeleton key={i} className="h-64 rounded-2xl" />
-                ))}
-              </div>
-            ) : error ? (
-              <div className="text-center text-red-600">{error}</div>
-            ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {content?.useCases.map((useCase) => {
-                  const IconComponent = getIcon(useCase.icon);
-                  return (
-                    <Card key={useCase.id} className="group border-0 shadow-card rounded-2xl bg-white hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
-                      <CardContent className="p-8 text-center">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
-                          <IconComponent className="w-8 h-8 text-yellow-600" />
-                        </div>
-                        <h3 className="font-bold text-navy-900 mb-3 text-lg">{useCase.title}</h3>
-                        <p className="text-slate-600 leading-relaxed">{useCase.description}</p>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-            )}
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {content.useCases.map((useCase) => {
+                const IconComponent = getIcon(useCase.icon);
+                return (
+                  <Card key={useCase.id} className="group border-0 shadow-card rounded-2xl bg-white hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1">
+                    <CardContent className="p-8 text-center">
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-100 to-yellow-50 flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300">
+                        <IconComponent className="w-8 h-8 text-yellow-600" />
+                      </div>
+                      <h3 className="font-bold text-navy-900 mb-3 text-lg">{useCase.title}</h3>
+                      <p className="text-slate-600 leading-relaxed">{useCase.description}</p>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
           </div>
         </section>
 
@@ -494,20 +426,7 @@ const Index = () => {
               </p>
             </div>
 
-            {loading ? (
-              <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-                <Skeleton className="h-96 rounded-2xl" />
-                <Skeleton className="h-96 rounded-2xl" />
-              </div>
-            ) : error ? (
-              <div className="text-center text-red-600">{error}</div>
-            ) : content?.pricingPlans ? (
-              <PricingSection
-                plans={content.pricingPlans}
-                earlyBird={statusData.early_bird}
-                freeDailyLimit={statusData.max_emails_per_day_free}
-              />
-            ) : null}
+            <PricingSection plans={content.pricingPlans} />
           </div>
         </section>
 
