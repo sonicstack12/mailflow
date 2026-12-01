@@ -15,6 +15,13 @@ import {
 } from "lucide-react";
 import { getIcon, type PricingPlan } from "@/hooks/useContent";
 import { LANDING_CONTENT, LANDING_EARLY_BIRD, LANDING_FREE_DAILY_LIMIT } from "@/data/landingContent";
+import {
+  HOME_FAQ,
+  PRIMARY_DESCRIPTION,
+  PRIMARY_KEYWORDS,
+  PRIMARY_TITLE,
+  SITE_URL,
+} from "@/lib/seo";
 
 const PricingSection = memo(function PricingSection({
   plans,
@@ -171,19 +178,24 @@ const Index = () => {
   return (
     <>
       <SEOHead
-        title="MailFlow - Email Automation Made Simple | Free Bulk Email Platform"
-        description="Send personalized bulk emails using your own SMTP. Create dynamic templates with variables, schedule emails for any timezone, and track delivery - completely free."
-        keywords="email automation, bulk email sender, SMTP email, email templates, scheduled emails, email marketing, personalized emails, free email tool"
+        title={PRIMARY_TITLE}
+        description={PRIMARY_DESCRIPTION}
+        keywords={PRIMARY_KEYWORDS}
+        canonicalUrl={SITE_URL}
       />
       <StructuredData
+        includeFaq
         organization={{
           name: "MailFlow",
-          url: window.location.origin,
-          description: "Free email automation platform for sending personalized bulk emails using your own SMTP.",
+          url: SITE_URL,
+          logo: `${SITE_URL}/favicon.png`,
+          description:
+            "MailFlow is a free bulk email automation software for personalized mass email campaigns using your own SMTP.",
         }}
         softwareApplication={{
           name: "MailFlow",
-          description: "Email automation platform with dynamic templates, scheduling, and SMTP integration",
+          description:
+            "MailFlow bulk email automation platform with SMTP integration, dynamic templates, Excel sync, scheduling, and delivery tracking.",
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web",
           offers: {
@@ -204,17 +216,18 @@ const Index = () => {
             <div className="max-w-4xl mx-auto text-center">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-100 text-navy-800 text-sm font-semibold mb-8 shadow-sm">
                 <Zap className="w-4 h-4 text-yellow-500" />
-                Smart Email Automation Platform
+                MailFlow · Free Bulk Email Automation Software
               </div>
 
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-navy-900 mb-6 leading-[1.1] tracking-tight">
-                Email Automation
-                <span className="block text-yellow-500 mt-2">Made Simple</span>
+                MailFlow
+                <span className="block text-yellow-500 mt-2">Email Automation Made Simple</span>
               </h1>
 
               <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Send personalized bulk emails using your own SMTP. Create dynamic templates,
-                schedule emails, and track everything — completely free.
+                MailFlow helps you send personalized bulk emails and mass email campaigns using your own
+                SMTP. Build dynamic email templates, sync Excel leads, schedule outreach, and track
+                delivery — free bulk email software for 2026.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -271,11 +284,11 @@ const Index = () => {
                 Features
               </span>
               <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-5">
-                Everything You Need
+                Powerful MailFlow Features for Bulk Email
               </h2>
               <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                A complete email automation platform without the expensive price tag.
-                All the features of premium tools, completely free.
+                From SMTP bulk email sending to personalized templates and campaign scheduling,
+                MailFlow gives you complete email automation without expensive marketing suites.
               </p>
             </div>
 
@@ -407,6 +420,31 @@ const Index = () => {
                   </Card>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* SEO FAQ */}
+        <section id="faq" className="py-24 bg-white">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-yellow-100 text-navy-800 text-sm font-semibold mb-4">
+                FAQ
+              </span>
+              <h2 className="text-4xl md:text-5xl font-bold text-navy-900 mb-5">
+                Frequently Asked Questions about MailFlow
+              </h2>
+              <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                Learn how MailFlow works as a free bulk email automation and SMTP mass email platform.
+              </p>
+            </div>
+            <div className="max-w-3xl mx-auto space-y-4">
+              {HOME_FAQ.map((item) => (
+                <div key={item.question} className="rounded-2xl bg-slate-50 p-6">
+                  <h3 className="text-lg font-bold text-navy-900 mb-2">{item.question}</h3>
+                  <p className="text-slate-600 leading-relaxed">{item.answer}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

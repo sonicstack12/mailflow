@@ -7,8 +7,9 @@ const Terms = () => {
   return (
     <>
       <SEOHead
-        title="Terms of Service | MailFlow"
-        description="MailFlow beta terms of service. Strict disclaimers, user responsibilities, and early bird feedback guidelines for 2026."
+        title="MailFlow Terms of Service | Beta Bulk Email Platform Rules (2026)"
+        description="Read MailFlow terms for the 2026 beta bulk email automation platform, including disclaimers, user responsibilities, and Early Bird feedback guidelines."
+        canonicalUrl="https://mailflow.website/terms"
       />
       <div className="min-h-screen bg-background">
         <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">

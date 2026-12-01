@@ -1,8 +1,10 @@
 User-agent: *
 Allow: /
-Allow: /#how-it-works
-Allow: /#features
-Allow: /#pricing
+Allow: /privacy
+Allow: /terms
+Allow: /signup
+Allow: /login
 Disallow: /dashboard/
+Disallow: /check-email
 
 Sitemap: https://mailflow.website/sitemap.xml

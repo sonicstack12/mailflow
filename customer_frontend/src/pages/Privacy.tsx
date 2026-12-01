@@ -7,8 +7,9 @@ const Privacy = () => {
   return (
     <>
       <SEOHead
-        title="Privacy Policy | MailFlow"
-        description="MailFlow 2026 beta privacy policy. How we collect platform insights, feedback, and account data during testing."
+        title="MailFlow Privacy Policy | Beta Insights & Data Practices (2026)"
+        description="MailFlow privacy policy for the 2026 beta. How we collect platform insights, feedback, Early Bird details, and account data."
+        canonicalUrl="https://mailflow.website/privacy"
       />
       <div className="min-h-screen bg-background">
         <header className="border-b border-border bg-background/95 backdrop-blur-sm sticky top-0 z-50">
